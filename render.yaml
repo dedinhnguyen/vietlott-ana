@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: vietlott-analytics-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vietlott-db
+          property: connectionString
+      - key: CORS_ORIGINS
+        value: https://vietlott-analytics.workers.dev,http://localhost:5173
+      - key: ENABLE_SCHEDULER
+        value: "1"
+      - key: AUTO_SEED
+        value: "1"
+
+databases:
+  - name: vietlott-db
+    plan: free
